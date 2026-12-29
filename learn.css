@@ -1,0 +1,25 @@
+.learn{display:grid;gap:22px;font-size:16px;line-height:1.65;grid-template-columns:minmax(0,1fr)}
+.learn figure{margin:0}.learn figcaption{font-size:14px}.learn h2{margin:15px 0}.learn h3{margin-top:26px}.learn p{max-width:80ch}.learn strong{float:none}
+.flow,.levels{display:flex;align-items:stretch;gap:6px;padding:0;list-style:none}
+.flow li{display:flex;align-items:center;flex:1;gap:5px;color:#20785e;min-width:0}
+.flow button,.levels button,.toc button{white-space:normal;text-align:left;font-size:14px}
+.flow button{flex:1;flex-direction:column;height:100%;text-align:center;background:#eef3e9;padding:15px 6px;min-width:0;overflow-wrap:anywhere}
+.flow svg{flex-shrink:0}.learn button[aria-pressed=true]{background:#064e3b;color:white}
+.step{align-items:center;margin-top:25px}.step img{max-height:340px}
+.levels{background:#e4ebdf;border-radius:18px;padding:5px;max-width:100%}
+.levels button{border-radius:14px;text-align:center;flex:1;min-width:0;overflow-wrap:anywhere;padding:12px}
+.reading{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.toc{padding:20px 14px;display:grid;gap:3px;position:sticky;top:10px;max-height:96vh;overflow:auto}
+.toc button{justify-content:start;padding:9px}.toc small,.toc a{margin:7px;font-size:13px}
+.paper{font:17px/1.72 Georgia,serif;overflow-wrap:anywhere;color:#263e37;padding:clamp(18px,3vw,56px)}
+.paper h1{font-size:clamp(29px,3vw,45px);margin:25px 0}.paper h2{font-size:30px}.paper .row{flex-wrap:wrap;font:14px 'Segoe UI',sans-serif}
+.paper img,#gallery img{display:block;max-height:540px;margin:20px auto}.paper .note{font:16px/1.65 'Segoe UI',sans-serif}.paper .note small{margin-bottom:7px}
+.paper .katex{font-size:1.06em}.paper .katex-display,.sheet{overflow-x:auto;overflow-y:hidden;padding:16px;background:#f0f5ed;border-radius:12px;color:#064e3b}
+.paper .katex-display>.katex{width:max-content;margin:auto;min-width:100%;font-size:1.18em}
+.paper .katex-display>.katex>.katex-html{white-space:nowrap}
+.paper p>.katex,.paper li>.katex{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:3px 0}
+.paper table{border-collapse:collapse;font:14px/1.6 'Segoe UI',sans-serif}.paper td,.paper th{padding:7px;border-bottom:1px solid #ccd8ce;white-space:nowrap}
+.units{font:15px/1.6 'Segoe UI',sans-serif}.units div{display:grid;grid-template-columns:minmax(75px,18%) 1fr;gap:8px;padding:8px;border-bottom:1px solid #dce5d9}.units dt{color:#075d46;font-weight:bold}.units dd{margin:0}.units em{float:right;margin-left:10px;color:#43695c}
+.learn summary{cursor:pointer;padding:10px 0;color:#075d46}.learn details{border-top:1px solid #dedfd5}
+@media(max-width:1100px){.flow{flex-direction:column}.flow button{flex-direction:row;justify-content:start;padding:9px 16px}.flow li>svg{transform:rotate(90deg)}}
+@media(max-width:800px){.reading{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:230px}.paper{font-size:16px}.learn .levels button{font-size:13px;padding:8px}.paper .katex-display{padding:14px 9px}.paper .katex-display>.katex{font-size:1.05em}.learn .primary{white-space:normal}.learn h2{font-size:28px}}

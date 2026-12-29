@@ -1,3 +1,5 @@
+import Project from './Project'
+import './learn.css'
 import {useEffect,useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Viewer,reduced} from './Viewer'
@@ -8,8 +10,8 @@ import './style.css'
 let d:any
 type Row=Record<string,string>
 const num=(x:any,n=3)=>Number(x).toFixed(n).replace('.',',')
-const titles=['Atlas du fémur','Explorateur anatomique','Imagerie tomographique','Éléments finis','Incertitudes & validation','Bibliothèque scientifique']
-const labels=['Atlas','Anatomie','Scanner CT','Calcul FEM','Validation','Bibliothèque']
+const titles=['Atlas du fémur','Explorateur anatomique','Imagerie tomographique','Éléments finis','Incertitudes & validation','Bibliothèque scientifique','Le projet']
+const labels=['Atlas','Anatomie','Scanner CT','Calcul FEM','Validation','Bibliothèque','Le projet']
 const icon=[Orbit,Layers,ScanLine,Box,ChartNoAxesCombined,BookOpen]
 const choices=['Compression','Flexion','Torsion','Combiné']
 const option=(arr:string[],i:number,set:(n:number)=>void)=><select value={i} onChange={e=>set(+e.target.value)} aria-label={arr[0]}>{arr.map((a,j)=><option key={j} value={j}>{a}</option>)}</select>
@@ -32,7 +34,7 @@ function Home({go}:any){
  Déplacement T10 (mm) · Faces de surface
  <Chart h={155} x={surfaces} series={[conv(2)]}/>
  <div className="note">Dernier pas −0,98 % · convergence partielle</div></section></aside></div>
- <div className="shortcuts">{['Anatomie 3D','Calibration CT','Simulation FEM','Incertitudes'].map((s,i)=>{let I=icon[i+1];return <button key={s} onClick={()=>go(i+1)}><I/><span>{s}</span><ChevronRight size={16}/></button>})}</div></>
+ <div className="shortcuts">{['Anatomie 3D','Calibration CT','Simulation FEM','Incertitudes'].map((s,i)=>{let I=icon[i+1];return <button key={s} onClick={()=>go(i+1)}><I/><span>{s}</span><ChevronRight size={16}/></button>})}</div><button className="intro" style={{marginTop:18}} onClick={()=>go(6)}>Comprendre le projet et ses étapes <ArrowUpRight size={18}/></button></>
 }
 function Anatomy(){
  const [cut,C]=useState(100)
@@ -98,21 +100,7 @@ function Validation(){
  <a href="phase4.md">Cas analytiques · traction, flexion, torsion</a>
  <p>Le calcul homogène partage les charges et les appuis de référence. Aucun essai expérimental apparié.</p></section></div>
 }
-function Library(){
- const [i,I]=useState(0),[j,J]=useState(0),[body,B]=useState('')
- const docs=[...d.docs,'credits5.txt','credits6.txt']
- useEffect(()=>{
-  const ac=new AbortController()
-  B('Chargement…')
-  fetch(docs[i],{signal:ac.signal}).then(r=>{if(!r.ok)throw Error();return r.text()})
-    .then(x=>{if(!ac.signal.aborted)B(x)})
-    .catch(()=>{if(!ac.signal.aborted)B('Document indisponible')})
-  return()=>ac.abort()
- },[i])
- return <><div className="pipeline">{['Scanner CT','Segmentation','Reconstruction','Maillage','Propriétés','Résolution FEM','Validation & incertitudes'].map(a=><span key={a}>{a} →</span>)}</div>
- <div className="two"><section className="card"><small>RAPPORTS & RÉFÉRENCES</small>{option(docs,i,I)}<a download href={docs[i]}>Télécharger la source</a><pre>{body}</pre></section>
- <section className="card"><small>FIGURES SCIENTIFIQUES</small>{option(d.figs,j,J)}<a href={d.figs[j]}><img src={d.figs[j]}/></a><p>Barre élastique · δ = FL / EA</p><p>Élasticité discrétisée · Ku = f</p><p>Énergie · U = ½ uᵀKu</p></section></div></>
-}
+const Library=lazy(()=>import('./Library'))
 const story=[
  ['Situer le fémur','Schéma pédagogique simplifié du squelette. Comment la géométrie influence-t-elle la rigidité ?','body'],
  ['De la surface au solide','La collection d’Athènes fournit la surface photogrammétrique. Les matériaux internes restent hypothétiques.','Athens.bin'],
@@ -141,7 +129,7 @@ function App(){
  <button className="primary" onClick={()=>F(2)}><MonitorPlay size={18}/> Présentation</button></header>
  <main><div className="row head"><div><small><b/> ÉDITION STATIQUE　/　RÉSULTATS PRÉCALCULÉS</small><h1>{titles[page]}</h1></div>
  <button className="intro" onClick={()=>F(1)}><Play size={15} fill="currentColor"/> Introduction 3D</button></div>
- {[<Home go={go}/>,<Anatomy/>,<CT/>,<FEM/>,<Validation/>,<Library/>][page]}
+ {[<Home go={go}/>,<Anatomy/>,<CT/>,<FEM/>,<Validation/>,<Suspense fallback={<p>Chargement de la bibliothèque…</p>}><Library data={d}/></Suspense>,<Project go={go}/>][page]}
  <footer>Recherche numérique · Convergence partielle · Calibration CT limitée · Aucune validation expérimentale ni utilisation diagnostique.　<a href="credits5.txt">Athènes</a> · <a href="credits6.txt">HFValid</a> · CC BY 4.0 · <a href="notices.txt">Logiciels</a></footer></main></>
 }
 async function start(){

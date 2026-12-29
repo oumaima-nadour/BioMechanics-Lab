@@ -7,7 +7,7 @@ for(const entry of readdirSync('dist',{recursive:true,withFileTypes:true})){
  if(!entry.isFile())continue
  const p=(entry.parentPath+'/'+entry.name).replaceAll('\\','/').replace(/^dist\//,'')
  if(Object.hasOwn(hashes,p))continue
- assert.match(p,/^(index\.html|assets\/[\w-]+\.(js|css))$/)
+ assert.match(p,/^(index\.html|assets\/[\w-]+\.(js|css|woff2?|ttf))$/)
  assert.doesNotMatch(read('dist/'+p,'utf8'),/api\/solve|api\/status|local-engine|ct\.bin|mask\.bin|Pat00\d|\.pyodide|Pillow/i)
 }
 console.log('Verified static edition')
