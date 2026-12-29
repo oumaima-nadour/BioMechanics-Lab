@@ -1,0 +1,4 @@
+# Human Long Bone Dataset for csg-toolkit · Attribution
+
+Andreas Bertsatos, Nefeli Garoufi, Konstantina Athanasopoulou et Maria-Eleni Chovalopoulou, National and Kapodistrian University of Athens, 2022. *Human Long Bone Dataset for csg-toolkit*, version 1.0.0, Zenodo. [DOI 10.5281/zenodo.6614647](https://doi.org/10.5281/zenodo.6614647). [Notice et fichiers](https://zenodo.org/records/6614647). [Licence Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+Surface photogrammétrique réorientée, simplifiée et maillée. Charges, matériaux et champs FEM simulés.

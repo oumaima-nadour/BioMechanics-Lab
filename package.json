@@ -1,0 +1,24 @@
+{
+  "name": "biomechanics-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build --base=./",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.180.0",
+    "@react-three/fiber": "^9.4.0",
+    "echarts": "^6.0.0",
+    "lucide-react": "^0.550.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "typescript": "^5.9.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.180.0"
+  }
+}

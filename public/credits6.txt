@@ -1,0 +1,4 @@
+# HFValid Collection v3
+
+Alessandra Aldieri, Antonino Amedeo La Mattina, Julia Aleksandra Szyszko, Fabio Baruffaldi et Marco Viceconti (2025), HFValid Collection, [Université de Bologne](https://doi.org/10.6092/unibo/amsacta/8431), [diffusion Zenodo](https://zenodo.org/records/7555270). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Le partage et l’adaptation exigent l’attribution, le lien de licence et la mention des modifications. Conserver cette notice avec les dérivés. Aucune approbation par les auteurs.
+Résultats agrégés de calibration et rigidité issus de la segmentation et des simulations. Aucun volume ni identifiant individuel.

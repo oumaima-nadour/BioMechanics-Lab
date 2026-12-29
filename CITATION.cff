@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "Please cite the software and the original anatomical collections separately."
+title: "BioMechanics-Lab"
+type: software
+version: "1.0.0"
+authors:
+  - name: "BioMechanics-Lab contributors"
+license: Apache-2.0
+abstract: "An interactive research atlas for finite element verification, femur modelling, tomographic calibration and uncertainty analysis."
+references:
+  - type: data
+    title: "Human Long Bone Dataset for csg-toolkit"
+    doi: "10.5281/zenodo.6614647"
+    authors:
+      - family-names: Bertsatos
+        given-names: Andreas
+      - family-names: Garoufi
+        given-names: Nefeli
+      - family-names: Athanasopoulou
+        given-names: Konstantina
+      - family-names: Chovalopoulou
+        given-names: Maria-Eleni
+  - type: data
+    title: "HFValid collection"
+    doi: "10.6092/unibo/amsacta/8431"
+    authors:
+      - family-names: Aldieri
+        given-names: Alessandra
+      - family-names: La Mattina
+        given-names: Antonino Amedeo
+      - family-names: Szyszko
+        given-names: Julia Aleksandra
+      - family-names: Baruffaldi
+        given-names: Fabio
+      - family-names: Viceconti
+        given-names: Marco
