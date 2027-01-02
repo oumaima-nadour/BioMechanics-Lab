@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0
+
+- Introduced the static femoral anatomy, material, loading and fracture research platform.
+- Added 288 AT1 records and 21 AT2 reference states with live inspection of precomputed fields.
+- Added sensitivity, experimental comparison, limitations and 27 learning entries.
+- Replaced the atlas front end while preserving previous releases. Removed the legacy tomographic views from this edition.
+- Separated the audited public package from the local scientific workspace.
+
 ## 1.1.0
 
 - Added an illustrated seven-step guide to the research question, interpretation and limitations.

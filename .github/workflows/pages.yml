@@ -1,9 +1,12 @@
-name: Manual public Pages
+name: Verify and publish the static lab
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
     inputs:
       approval:
-        description: Type PUBLISH after an approved clean verification of this commit
+        description: Type PUBLISH to deploy the verified main commit
         required: true
         type: string
 permissions:
@@ -12,25 +15,28 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  build:
-    if: github.event.repository.private == false && github.ref == 'refs/heads/main' && inputs.approval == 'PUBLISH'
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: '24'
-      - run: npm ci && npm audit && npm test && npm run build && node verify.mjs
-        working-directory: .
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v5
+          node-version: '24.19.0'
+      - run: npm ci --ignore-scripts
+      - run: npm audit
+      - run: npm test
+      - run: npm run build
+      - run: npm run verify
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.approval == 'PUBLISH'
         with:
           path: dist
   deploy:
-    needs: build
+    needs: verify
+    if: github.repository == 'oumaima-nadour/BioMechanics-Lab' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.approval == 'PUBLISH'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -40,7 +46,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy verified static files
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v5
-

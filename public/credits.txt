@@ -1,0 +1,16 @@
+# Human Long Bone Dataset for csg-toolkit · Attribution
+
+Andreas Bertsatos, Nefeli Garoufi, Konstantina Athanasopoulou et Maria-Eleni Chovalopoulou, National and Kapodistrian University of Athens, 2022. *Human Long Bone Dataset for csg-toolkit*, version 1.0.0, Zenodo. [DOI 10.5281/zenodo.6614647](https://doi.org/10.5281/zenodo.6614647). [Notice et fichiers](https://zenodo.org/records/6614647). [Licence Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+
+La licence autorise le partage et l'adaptation avec attribution, lien vers la licence et identification des changements. Conserver la présente mention avec les données et figures dérivées. Aucune approbation de cette étude par les auteurs du jeu de données n'est suggérée.
+
+Seules les coordonnées et connectivités de ABH074-Femur_L.obj provenant de Long Bone Dataset.zip sont conservées dans femur_left.npz. Le code désigne la pièce dans la collection publique. Les textures, matériaux de rendu, normales, autres os et métadonnées individuelles ne sont pas inclus. La géométrie est issue de photogrammétrie. Les maillages dérivés appliquent changement de repère, lissage, décimation et tétraédrisation. Les régions intérieures, les chargements et les champs calculés sont des hypothèses et résultats de BioMechanics-Lab. 
+
+Empreinte MD5 publiée de l'archive initiale et vérifiée localement : ca22c107123cce5c2225d93be05831ef.
+
+
+Adaptations 16 · coupes, séparation des régions hypothétiques, champs élastiques et indicateurs T4 (Athènes). 
+# BoneMechDamage v2 · Analyse et traçabilité
+
+**Frank, Martin (2023), [BoneMechDamage](https://doi.org/10.17632/hdpmjgx8rg.2), Mendeley Data, V2**, publié le 1er août 2023. [Notice](https://data.mendeley.com/datasets/hdpmjgx8rg/2) sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptations de BioMechanics-Lab pour cette étude locale, extraction, recentrage, sélection d’enveloppes, ajustement, agrégats et figures. Conserver cette attribution et signaler les modifications. Aucune approbation de l’auteur n’est présumée.
+

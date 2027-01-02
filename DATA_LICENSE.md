@@ -1,13 +1,10 @@
-# Data and derivatives
+# Data and third-party notices
 
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers the attributed anatomical sources. Preserve links, creator names and transformation descriptions with figures, screenshots and fields. No endorsement by the authors.
+The Apache-2.0 licence covers original authorised code. It does not replace licences for data, software or fonts.
 
-# Human Long Bone Dataset for csg-toolkit · Attribution
+- Andreas Bertsatos, Nefeli Garoufi, Konstantina Athanasopoulou and Maria-Eleni Chovalopoulou (2022), National and Kapodistrian University of Athens, [Human Long Bone Dataset for csg-toolkit v1.0.0](https://doi.org/10.5281/zenodo.6614647), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Left femur surface transformed to the model coordinate frame, smoothed and decimated for meshing. The model adds tetrahedra, assumed interior regions, computed elastic responses and rendered views. The assumed tissues are not observations of the specimen.
+- Martin Frank (2023), [BoneMechDamage v2](https://doi.org/10.17632/hdpmjgx8rg.2), Mendeley Data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptations include filtering, envelope selection, parameter fitting, held-out evaluation and aggregate figures. No individual curves or donor records are included.
+- Phase-field paths and synthetic sensitivity studies are project computations. Retain attribution when reproducing figures derived from the above data. No endorsement is implied.
+- Three.js and OrbitControls use the [MIT licence](public/THREE-LICENSE.txt). KaTeX uses the [MIT licence](public/KATEX-LICENSE.txt). Retain the accompanying font notices. The deployable folder contains [credits](public/credits.txt).
 
-Andreas Bertsatos, Nefeli Garoufi, Konstantina Athanasopoulou et Maria-Eleni Chovalopoulou, National and Kapodistrian University of Athens, 2022. *Human Long Bone Dataset for csg-toolkit*, version 1.0.0, Zenodo. [DOI 10.5281/zenodo.6614647](https://doi.org/10.5281/zenodo.6614647). [Notice et fichiers](https://zenodo.org/records/6614647). [Licence Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
-Surface photogrammétrique réorientée, simplifiée et maillée. Charges, matériaux et champs FEM simulés.
-
-# HFValid Collection v3
-
-Alessandra Aldieri, Antonino Amedeo La Mattina, Julia Aleksandra Szyszko, Fabio Baruffaldi et Marco Viceconti (2025), HFValid Collection, [Université de Bologne](https://doi.org/10.6092/unibo/amsacta/8431), [diffusion Zenodo](https://zenodo.org/records/7555270). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Le partage et l’adaptation exigent l’attribution, le lien de licence et la mention des modifications. Conserver cette notice avec les dérivés. Aucune approbation par les auteurs.
-Résultats agrégés de calibration et rigidité issus de la segmentation et des simulations. Aucun volume ni identifiant individuel.
+The public edition excludes private scans, CT-derived volumes and masks, personal records, scientific archives and the local Python environment.
